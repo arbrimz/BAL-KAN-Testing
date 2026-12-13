@@ -94,7 +94,7 @@ app.get('/api/chat',auth,(q,r)=>r.json(db.prepare('SELECT c.id,c.text,c.created,
 app.post('/api/chat',auth,(q,r)=>{const t=String(q.body.text||'').trim().slice(0,2000);if(!t)return r.sendStatus(400);
   const id=db.prepare('INSERT INTO chat(user_id,text,created) VALUES(?,?,?)').run(q.user.id,t,now()).lastInsertRowid;bc({t:'chat',m:{id,text:t,created:now(),name:q.user.display}});r.json({ok:1})});
 // recycle bin
-app.get('/api/trash',auth,(q,r)=>r.json(db.prepare('SELECT n.id,n.title,n.kind,n.deleted,b.name board FROM notes n JOIN boards b ON b.id=n.board_id WHERE n.deleted IS NOT NULL ORDER BY n.deleted DESC').all()));
+app.get('/api/trash',auth,(q,r)=>r.json(db.prepare('SELECT n.id,n.title,n.kind,n.asset_id,n.deleted,b.name board FROM notes n JOIN boards b ON b.id=n.board_id WHERE n.deleted IS NOT NULL ORDER BY n.deleted DESC').all()));
 app.post('/api/notes/:id/restore',auth,(q,r)=>{const i=db.prepare('UPDATE notes SET deleted=NULL,version=version+1 WHERE id=? AND deleted IS NOT NULL').run(q.params.id);if(!i.changes)return r.sendStatus(404);
   const m=db.prepare(`SELECT ${NOTE} FROM notes WHERE id=?`).get(q.params.id);bc({t:'note',board:m.board_id,note:m});r.json(m)});
 app.delete('/api/trash/:id',auth,(q,r)=>{db.prepare('DELETE FROM notes WHERE id=? AND deleted IS NOT NULL').run(q.params.id);r.json({ok:1})});
