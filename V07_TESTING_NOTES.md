@@ -1,0 +1,1 @@
+BAL KAN v0.7.1 TEST HOTFIX: Corrects canvas pointerdown handling for marquee and Ctrl-click selection. Test selection, movement, persistence and rich-text before any production deployment. No database migration.

@@ -1,0 +1,1 @@
+{"name":"balkan-idea-board","version":"0.1.0","private":true,"scripts":{"start":"node server.js","build":"node scripts/build-check.js","audit":"npm audit"},"dependencies":{"better-sqlite3":"^13.2.0","express":"^4.21.0","ws":"^8.18.0"}}
